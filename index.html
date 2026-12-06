@@ -1,44 +1,188 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <link rel="stylesheet" href="style.css">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#171313">
   <title>مطاعم الساخن | HOT Restaurant</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .categories {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+
+    .categories h2 {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 30px;
+      font-size: 30px;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .category-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+      padding: 25px 15px;
+      text-decoration: none;
+      color: white;
+      background: #292323;
+      border: 1px solid #514343;
+      border-radius: 16px;
+      transition: 0.3s;
+      text-align: center;
+    }
+
+    .category-card:hover {
+      transform: translateY(-5px);
+      background: #493131;
+      border-color: #d49b42;
+    }
+
+    .category-icon {
+      font-size: 42px;
+      margin-bottom: 12px;
+    }
+
+    .category-card h3 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .categories-subtitle {
+      color: #ccc;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    @media (max-width: 500px) {
+      .category-grid {
+        gap: 12px;
+      }
+
+      .category-card {
+        min-height: 125px;
+        padding: 15px 8px;
+      }
+
+      .category-card h3 {
+        font-size: 16px;
+      }
+    }
+  </style>
 </head>
+
 <body>
+
   <main class="hero" id="home">
+
     <header class="topbar">
+
       <div class="brand">
         <div class="brand-mark">H</div>
-        <div class="brand-name">مطاعم الساخن<small>HOT RESTAURANT</small></div>
+        <div class="brand-name">
+          مطاعم الساخن
+          <small>HOT RESTAURANT</small>
+        </div>
       </div>
+
       <nav>
         <a href="cart.html">السلة</a>
-        <a href="kids.html">وجبات الاطفال</a>
-        <a href="salads.html">السلطات</a>
-        <a href="برجر.html">البرجر</a>
-        <a href="snacks.html">السناكس</a>
-        <a href="كرسبي وبروستيد.html">البروستيد والكرسبي</a>
-        <a href="المشاوي.html">المشاوي والاكل العربي</a>
         <a href="#home">الرئيسية</a>
+        <a href="#categories">الأقسام</a>
         <a href="#contact">تواصل معنا</a>
       </nav>
+
     </header>
 
     <section class="hero-content">
+
       <span class="eyebrow">HOT RESTAURANT · FEEL THE TASTE</span>
+
       <h1>مطاعم <span>الساخن</span></h1>
-      <p class="subtitle">أهلاً وسهلاً فيكم — استمتعوا بتجربة طلب سهلة وسريعة من مطاعم الساخن.</p>
+
+      <p class="subtitle">
+        أهلاً وسهلاً فيكم — استمتعوا بتجربة طلب سهلة وسريعة من مطاعم الساخن.
+      </p>
+
       <div class="hero-actions">
-        <a class="btn btn-secondary" href="#contact">معلومات التواصل</a>
+        <a class="btn btn-secondary" href="#categories">
+          اكتشف أقسامنا
+        </a>
       </div>
+
     </section>
 
-    <div class="scroll-hint">اسحب للأسفل لاكتشاف المزيد ↓</div>
+    <div class="scroll-hint">
+      اسحب للأسفل لاكتشاف الأقسام ↓
+    </div>
+
   </main>
 
-  <footer id="contact">مطاعم الساخن · HOT Restaurant</footer>
+
+  <section class="categories" id="categories">
+
+    <h2>أقسام مطاعم الساخن</h2>
+
+    <p class="categories-subtitle">
+      اختار القسم اللي بتحبه واستمتع بأطيب الوجبات
+    </p>
+
+    <div class="category-grid">
+
+      <a href="kids.html" class="category-card">
+        <span class="category-icon">🍔</span>
+        <h3>وجبات الأطفال</h3>
+      </a>
+
+      <a href="salads.html" class="category-card">
+        <span class="category-icon">🥗</span>
+        <h3>السلطات</h3>
+      </a>
+
+      <a href="برجر.html" class="category-card">
+        <span class="category-icon">🍔</span>
+        <h3>البرجر</h3>
+      </a>
+
+      <a href="snacks.html" class="category-card">
+        <span class="category-icon">🍟</span>
+        <h3>السناكس</h3>
+      </a>
+
+      <a href="كرسبي وبروستيد.html" class="category-card">
+        <span class="category-icon">🍗</span>
+        <h3>البروستيد والكرسبي</h3>
+      </a>
+
+      <a href="المشاوي.html" class="category-card">
+        <span class="category-icon">🥩</span>
+        <h3>المشاوي والأكل العربي</h3>
+      </a>
+
+      <a href="snack.html" class="category-card">
+        <span class="category-icon">🌯</span>
+        <h3>السندويشات</h3>
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <footer id="contact">
+    مطاعم الساخن · HOT Restaurant
+  </footer>
+
 </body>
 </html>
