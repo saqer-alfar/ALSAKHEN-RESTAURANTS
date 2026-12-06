@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وجبات الأطفال - الساخن</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 22px;
+}
+
+header h1 {
+    color: #ffb000;
+    margin: 5px;
+    font-size: 30px;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px;
+    background: white;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    background: #222;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+nav a:hover {
+    background: #e99b00;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 25px;
+    border-bottom: 3px solid #ffb000;
+    padding-bottom: 12px;
+    margin-top: 30px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.product {
+    background: white;
+    border-radius: 12px;
+    padding: 15px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+}
+
+.product img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.product h3 {
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.product p {
+    color: #666;
+    line-height: 1.8;
+    font-size: 14px;
+    flex-grow: 1;
+}
+
+.price {
+    color: #d88c00;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.product button {
+    border: none;
+    background: #ffad00;
+    color: #171717;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.product button:hover {
+    background: #e69500;
+}
+
+.cart-link {
+    display: block;
+    width: fit-content;
+    margin: 30px auto;
+    background: #222;
+    color: white;
+    padding: 14px 30px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>الساخن</h1>
+    <p>وجبات الأطفال</p>
+    <p>وجبات لذيذة مع لعبة وعصير للأطفال</p>
+</header>
+
+<nav>
+    <a href="alsakhn_index.html">الرئيسية</a>
+    <a href="burger.html">البرجر</a>
+    <a href="snacks.html">السناكس</a>
+    <a href="cart.html">السلة</a>
+</nav>
+
+<div class="container">
+
+<h2 class="section-title">كيدز بوكس</h2>
+
+<div class="products">
+
+<div class="product">
+<img src="images/kids-nuggets.jpg" alt="كيدز بوكس ناجتس">
+<h3>كيدز بوكس ناجتس 6 قطع</h3>
+<p>ناجتس 6 قطع مع بطاطس وعصير لعبة أطفال وكاتشب ومايونيز</p>
+<div class="price">3.20 د.أ</div>
+<button onclick="addToCart('كيدز بوكس ناجتس 6 قطع', 3.20)">
+إضافة للسلة
+</button>
+</div>
+
+<div class="product">
+<img src="images/kids-popcorn.jpg" alt="كيدز بوكس بوب كورن">
+<h3>كيدز بوكس بوب كورن 15 قطعة</h3>
+<p>كرات بوب كورن 15 مع بطاطس وعصير لعبة أطفال وكاتشب ومايونيز</p>
+<div class="price">3.20 د.أ</div>
+<button onclick="addToCart('كيدز بوكس بوب كورن 15 قطعة', 3.20)">
+إضافة للسلة
+</button>
+</div>
+
+<div class="product">
+<img src="images/kids-beef.jpg" alt="كيدز بوكس برغر لحمة">
+<h3>كيدز بوكس برغر لحمة</h3>
+<p>برغر لحم صغير مع خس ومايونيز وجبن مع بطاطس وعصير ولعبة أطفال وكاتشاب ومايونيز</p>
+<div class="price">3.20 د.أ</div>
+<button onclick="addToCart('كيدز بوكس برغر لحمة', 3.20)">
+إضافة للسلة
+</button>
+</div>
+
+<div class="product">
+<img src="images/kids-chicken.jpg" alt="كيدز بوكس برغر دجاج">
+<h3>كيدز بوكس برغر دجاج</h3>
+<p>برغر دجاج صغير مع خس ومايونيز وجبن مع بطاطس وعصير ولعبة أطفال وكاتشاب ومايونيز</p>
+<div class="price">3.20 د.أ</div>
+<button onclick="addToCart('كيدز بوكس برغر دجاج', 3.20)">
+إضافة للسلة
+</button>
+</div>
+
+</div>
+
+<a href="cart.html" class="cart-link">
+الذهاب إلى سلة المشتريات 🛒
+</a>
+
+</div>
+
+<footer>
+جميع الحقوق محفوظة لمطعم الساخن
+</footer>
+
+<script src="cart.js"></script>
+
+</body>
+</html>

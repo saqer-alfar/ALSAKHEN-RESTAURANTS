@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <link rel="stylesheet"href ="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171313">
+  <title>مطاعم الساخن | HOT Restaurant</title>
+</head>
+<body>
+  <main class="hero" id="home">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">H</div>
+        <div class="brand-name">مطاعم الساخن<small>HOT RESTAURANT</small></div>
+      </div>
+      <nav>
+        <a href="cart.html">السلة</a>
+        <a href ='kids.html'>وجبات الاطفال</a>
+        <a href ='salads.html'>السلطات</a>
+        <a href="برجر.html">البرجر</a>
+        <a href ="snacks.html">السناكس</a>
+        <a href ="كرسبي وبروستيد.html">البروستيد والكرسبي</a>
+        <a href ="المشاوي.html">المشاوي والاكل العربي</a>
+        <a href="#home">الرئيسية</a>
+        <a href="#menu">المنيو</a>
+        <a href="#contact">تواصل معنا</a>
+      </nav>
+      <a class="order-link" href="#menu">اطلب الآن</a>
+    </header>
+
+    <section class="hero-content">
+      <span class="eyebrow">HOT RESTAURANT · FEEL THE TASTE</span>
+      <h1>مطاعم <span>الساخن</span></h1>
+      <p class="subtitle">أهلاً وسهلاً فيكم — استمتعوا بتجربة طلب سهلة وسريعة من مطاعم الساخن.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#menu">استكشف المنيو</a>
+        <a class="btn btn-secondary" href="#contact">معلومات التواصل</a>
+      </div>
+    </section>
+    <div class="scroll-hint">اسحب للأسفل لاكتشاف المزيد ↓</div>
+  </main>
+
+  <section class="below" id="menu">
+    <div class="section-inner">
+      <h2 class="section-title">منيو مطاعم الساخن</h2>
+      <p class="section-desc">كل خياراتك المفضلة بمكان واحد</p>
+      <div class="notice">
+        <strong>قسم المنيو والطلب الإلكتروني قيد التجهيز</strong><br>
+        <section id="menu" class="menu-section">
+  <div class="container">
+    <h2>منيو مطاعم الساخن</h2>
+    <p>كل خياراتك المفضلة بمكان واحد</p>
+
+    <div id="menu-categories"></div>
+  </div>
+</section>
+
+
+
+<script>
+// أضف أصنافك من هنا فقط
+
+const menu = [
+  {
+    category: "الشاورما",
+    items: [
+      {
+        name: "شاورما دجاج",
+        description: "ساندويش شاورما دجاج",
+        price: "1.05"
+      },
+      {
+        name: "وجبة شاورما صاج عادي تورتيلا",
+        description: "وجبة شاورما مع البطاطا والمقبلات",
+        price: "2.85"
+      },      {
+
+name: "وجبة شاورما دبل",
+        description: "وجبة شاورما مع البطاطا والمقبلات",
+        price: "2.85"
+
+        
+      },
+      {
+
+name: "وجبة شاورما صاج دبل تورتيلا",
+        description: "وجبة شاورما مع البطاطا والمقبلات",
+        price: "4.40"
+
+
+      }
+    ]
+  },
+
+  {
+    category: "البرجر",
+    items: [
+      {
+        name: "دروب برجر",
+        description: "برجر لذيذ من مطاعم الساخن",
+        price: "2.50"
+      },
+      {
+        name: "ساندويش ترفل",
+        description: "ساندويش سماش ترفل",
+        price: "4.40"
+      }
+    ]
+  }
+];
+
+// عرض المنيو تلقائياً
+const menuContainer = document.getElementById("menu-categories");
+
+menu.forEach(category => {
+  const section = document.createElement("div");
+  section.className = "menu-category";
+
+  const heading = document.createElement("h3");
+  heading.textContent = category.category;
+  section.appendChild(heading);
+
+  category.items.forEach(item => {
+    const product = document.createElement("div");
+    product.className = "menu-item";
+
+    const info = document.createElement("div");
+
+    const name = document.createElement("h4");
+    name.textContent = item.name;
+
+    const description = document.createElement("p");
+    description.textContent = item.description;
+
+    info.append(name, description);
+
+    const price = document.createElement("span");
+    price.className = "menu-price";
+    price.textContent = item.price + " د.أ";
+
+    product.append(info, price);
+    section.appendChild(product);
+  });
+
+  menuContainer.appendChild(section);
+});
+</script>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">مطاعم الساخن · HOT Restaurant</footer>
+</body>
+</html>

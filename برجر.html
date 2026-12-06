@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برجر الساخن</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    color: #222;
+}
+
+header {
+    background: #171717;
+    color: white;
+    padding: 22px 15px;
+    text-align: center;
+}
+
+header h1 {
+    color: #ffb000;
+    margin: 5px;
+    font-size: 30px;
+}
+
+header p {
+    margin: 8px 0;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 15px;
+    background: white;
+    flex-wrap: wrap;
+}
+
+nav a {
+    text-decoration: none;
+    background: #222;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+}
+
+nav a:hover {
+    background: #e99b00;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 25px;
+    color: #222;
+    border-bottom: 3px solid #ffb000;
+    padding-bottom: 12px;
+    margin-top: 30px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.product {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    transition: 0.2s;
+}
+
+.product:hover {
+    transform: translateY(-4px);
+}
+
+.product img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    background: #eee;
+}
+
+.product-content {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product h3 {
+    margin-top: 0;
+    color: #222;
+    font-size: 19px;
+}
+
+.product p {
+    color: #666;
+    line-height: 1.8;
+    font-size: 14px;
+    flex-grow: 1;
+}
+
+.price {
+    color: #d88c00;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.product button {
+    border: none;
+    background: #ffad00;
+    color: #171717;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.product button:hover {
+    background: #e69500;
+}
+
+.cart-link {
+    display: block;
+    width: fit-content;
+    margin: 30px auto;
+    background: #222;
+    color: white;
+    padding: 14px 30px;
+    text-decoration: none;
+    border-radius: 8px;
+}
+
+footer {
+    background: #171717;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+@media(max-width: 500px) {
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .product img {
+        height: 130px;
+    }
+
+    .product-content {
+        padding: 12px;
+    }
+
+    .product h3 {
+        font-size: 16px;
+    }
+
+    .product p {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>الساخن</h1>
+    <p>قسم البرجر</p>
+    <p>طعم يستاهل التجربة 🍔</p>
+</header>
+
+<nav>
+    <a href="alsakhn_index.html">الرئيسية</a>
+    <a href="#sandwiches">ساندويشات البرجر</a>
+    <a href="#meals">وجبات البرجر</a>
+</nav>
+
+<div class="container">
+
+<h2 class="section-title" id="sandwiches">ساندويشات البرجر</h2>
+
+<div class="products">
+
+<div class="product">
+<img src="images/smash-truffle.jpg" alt="سماش ترفل">
+<div class="product-content">
+<h3>ساندويش سماش ترفل</h3>
+<p>ساندويش سماش ترفل</p>
+<div class="price">4.40 د.أ</div>
+<button onclick="addToCart('ساندويش سماش ترفل', 4.40)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/original-smash.jpg" alt="أوريجينال سماش">
+<div class="product-content">
+<h3>ساندويش أوريجينال سماش برجر</h3>
+<p>أوريجينال سماش برجر</p>
+<div class="price">4.30 د.أ</div>
+<button onclick="addToCart('ساندويش أوريجينال سماش برجر', 4.30)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/hot-smash.jpg" alt="هوت سماش">
+<div class="product-content">
+<h3>ساندويش هوت سماش</h3>
+<p>هوت سماش</p>
+<div class="price">4.50 د.أ</div>
+<button onclick="addToCart('ساندويش هوت سماش', 4.50)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/classic-cheese.jpg" alt="تشيز برجر كلاسيك">
+<div class="product-content">
+<h3>ساندويش تشيز برجر كلاسيك</h3>
+<p>برجر لحم 100 غم مع خس وبصل وبندورة ومخلل وجبنة وصوص خاص</p>
+<div class="price">2.20 د.أ</div>
+<button onclick="addToCart('ساندويش تشيز برجر كلاسيك', 2.20)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/mighty-zinger.jpg" alt="مايتي زنجر">
+<div class="product-content">
+<h3>ساندويش مايتي زنجر</h3>
+<p>صدر دجاج مقلي حار 300غم مع جبنة وخس وتيركي وصوص حار</p>
+<div class="price">4.05 د.أ</div>
+<button onclick="addToCart('ساندويش مايتي زنجر', 4.05)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/grand-bite.jpg" alt="جراند بايت">
+<div class="product-content">
+<h3>ساندويش جراند بايت</h3>
+<p>قطعة دجاج باتي 200 غم مقلية مع جبنة وخس وتيركي وجرجير وصوص خاص</p>
+<div class="price">3.60 د.أ</div>
+<button onclick="addToCart('ساندويش جراند بايت', 3.60)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/hot-tasty.jpg" alt="هوت تيستي">
+<div class="product-content">
+<h3>ساندويش هوت تيستي</h3>
+<p>برجر لحم 150 غم مع جبنة وخس وبندورة وبصل وصوص تيستي</p>
+<div class="price">3.60 د.أ</div>
+<button onclick="addToCart('ساندويش هوت تيستي', 3.60)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/big-max-chicken.jpg" alt="بيج ماكس دجاج">
+<div class="product-content">
+<h3>ساندويش بيج ماكس دجاج</h3>
+<p>دبل برجر دجاج مقلي بالخس والجبنة والصوص الخاص</p>
+<div class="price">3.60 د.أ</div>
+<button onclick="addToCart('ساندويش بيج ماكس دجاج', 3.60)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/hot-royal.jpg" alt="هوت رويال">
+<div class="product-content">
+<h3>ساندويش هوت رويال</h3>
+<p>برجر لحمة 150غم مع بصل وبندورة وخس وجبنة ومايونيز وخردل</p>
+<div class="price">3.60 د.أ</div>
+<button onclick="addToCart('ساندويش هوت رويال', 3.60)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/big-max-beef.jpg" alt="بيج ماكس لحمة">
+<div class="product-content">
+<h3>ساندويش بيج ماكس لحمة</h3>
+<p>دبل برجر لحمة مشوي بالخس والجبنة والمخلل والصوص الخاص</p>
+<div class="price">3.60 د.أ</div>
+<button onclick="addToCart('ساندويش بيج ماكس لحمة', 3.60)">إضافة للسلة</button>
+</div>
+</div>
+
+</div>
+
+<h2 class="section-title" id="meals">وجبات البرجر</h2>
+
+<div class="products">
+
+<div class="product">
+<img src="images/meal-classic-cheese.jpg" alt="وجبة تشيز برجر كلاسيك">
+<div class="product-content">
+<h3>وجبة تشيز برجر كلاسيك</h3>
+<p>صدر دجاج مشوي على الفحم مع خس وجبنة وبندورة وتيركي وباربكيو ومايونيز</p>
+<div class="price">3.70 د.أ</div>
+<button onclick="addToCart('وجبة تشيز برجر كلاسيك', 3.70)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/meal-original-smash.jpg" alt="وجبة أوريجينال سماش">
+<div class="product-content">
+<h3>وجبة أوريجينال سماش برجر</h3>
+<p>وجبة أوريجينال سماش برجر</p>
+<div class="price">5.00 د.أ</div>
+<button onclick="addToCart('وجبة أوريجينال سماش برجر', 5.00)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/meal-hot-smash.jpg" alt="وجبة هوت سماش">
+<div class="product-content">
+<h3>وجبة هوت سماش</h3>
+<p>وجبة هوت سماش</p>
+<div class="price">5.65 د.أ</div>
+<button onclick="addToCart('وجبة هوت سماش', 5.65)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/meal-smash-truffle.jpg" alt="وجبة سماش ترفل">
+<div class="product-content">
+<h3>وجبة سماش ترفل</h3>
+<p>وجبة سماش ترفل</p>
+<div class="price">5.55 د.أ</div>
+<button onclick="addToCart('وجبة سماش ترفل', 5.55)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/meal-mighty-zinger.jpg" alt="وجبة مايتي زنجر">
+<div class="product-content">
+<h3>وجبة مايتي زنجر</h3>
+<p>صدر دجاج مقلي حار 300غم مع جبنة وخس وتيركي وصوص حار يقدم مع بطاطا ومشروب</p>
+<div class="price">5.50 د.أ</div>
+<button onclick="addToCart('وجبة مايتي زنجر', 5.50)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/meal-grand-bite.jpg" alt="وجبة جراند بايت">
+<div class="product-content">
+<h3>وجبة جراند بايت</h3>
+<p>قطعة دجاج باتي 200 غم مقلية مع جبنة وخس وتيركي وجرجير وصوص خاص تقدم مع بطاطا ومشروب</p>
+<div class="price">4.50 د.أ</div>
+<button onclick="addToCart('وجبة جراند بايت', 4.50)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/meal-hot-tasty.jpg" alt="وجبة هوت تيستي">
+<div class="product-content">
+<h3>وجبة هوت تيستي</h3>
+<p>برجر لحم 150 غم مع جبنة وخس وبندورة وبصل وصوص تيستي يقدم مع بطاطا ومشروب</p>
+<div class="price">4.50 د.أ</div>
+<button onclick="addToCart('وجبة هوت تيستي', 4.50)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/meal-big-max-chicken.jpg" alt="وجبة بيج ماكس دجاج">
+<div class="product-content">
+<h3>وجبة بيج ماكس دجاج</h3>
+<p>دبل برجر دجاج مقلي بالخس والجبنة والصوص الخاص يقدم مع بطاطا ومشروب</p>
+<div class="price">4.50 د.أ</div>
+<button onclick="addToCart('وجبة بيج ماكس دجاج', 4.50)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/meal-hot-royal.jpg" alt="وجبة هوت رويال">
+<div class="product-content">
+<h3>وجبة هوت رويال</h3>
+<p>برجر لحمة 150غم مع بصل وبندورة وخس وجبنة ومايونيز وخردل يقدم مع بطاطا ومشروب</p>
+<div class="price">4.50 د.أ</div>
+<button onclick="addToCart('وجبة هوت رويال', 4.50)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/meal-big-max-beef.jpg" alt="وجبة بيج ماكس لحمة">
+<div class="product-content">
+<h3>وجبة بيج ماكس لحمة</h3>
+<p>دبل برجر لحمة مشوي بالخس والجبنة والمخلل والصوص الخاص يقدم مع بطاطا ومشروب</p>
+<div class="price">4.50 د.أ</div>
+<button onclick="addToCart('وجبة بيج ماكس لحمة', 4.50)">إضافة للسلة</button>
+</div>
+</div>
+
+<div class="product">
+<img src="images/max-chicken-box.jpg" alt="بوكس ماكس تشيكن">
+<div class="product-content">
+<h3>بوكس ماكس تشيكن</h3>
+<p>ساندويش برجر دجاج مقلي عدد 2 مع جبنة وخس وصوص مع بطاطا وكولا</p>
+<div class="price">5.20 د.أ</div>
+<button onclick="addToCart('بوكس ماكس تشيكن', 5.20)">إضافة للسلة</button>
+</div>
+</div>
+
+</div>
+
+<a href="cart.html" class="cart-link">الذهاب إلى سلة المشتريات 🛒</a>
+
+</div>
+
+<footer>
+جميع الحقوق محفوظة لمطعم الساخن
+</footer>
+
+<script src="cart.js"></script>
+
+</body>
+</html>
